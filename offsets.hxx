@@ -1,20 +1,18 @@
-#pragma once
-#include <cstdint>
 
 namespace Rust
 {
     namespace Offsets
     {
-        inline constexpr uintptr_t GetHandle = 0x820730;  // il2cpp_gchandle_get_target (native function RVA)
+        inline constexpr uintptr_t GetHandle = 0x827F40;  // il2cpp_gchandle_get_target (native function RVA)
 
         namespace BaseNetworkable
         {
-            inline constexpr uintptr_t Pointer            = 0x12E80AE8;  // BaseNetworkableStatic::TypeInfo
+            inline constexpr uintptr_t Pointer            = 0x12A78398;  // BaseNetworkableStatic::TypeInfo
             inline constexpr uintptr_t StaticFields       = 0xB8;        // Il2CppClass::static_fields
-            inline constexpr uintptr_t WrapperClass       = 0x18;        // BaseNetworkableStatic::clientEntities
+            inline constexpr uintptr_t WrapperClass       = 0x28;        // BaseNetworkableStatic::clientEntities
             inline constexpr uintptr_t ParentStaticFields = 0x18;        // EntityRealm::entityList
             inline constexpr uintptr_t PrefabId           = 0x58;        // BaseNetworkable::prefabID
-            inline constexpr uintptr_t Entity             = 0x10;        // ListDictionary::vals
+            inline constexpr uintptr_t Entity             = 0x18;        // ListDictionary::vals
             inline constexpr uintptr_t Array              = 0x10;        // BufferList::buffer
             inline constexpr uintptr_t Size               = 0x18;        // BufferList::count
             inline constexpr uintptr_t Object             = 0x10;        // UnityEngine.Object::m_CachedPtr (managed -> native)
@@ -23,15 +21,15 @@ namespace Rust
 
         namespace LocalPlayerStatic
         {
-            inline constexpr uintptr_t TypeInfo = 0x12E7FE88;  // LocalPlayerStatic::TypeInfo
-            inline constexpr uintptr_t Entity   = 0x78;        // LocalPlayerStatic::Entity (encrypted wrapper)
+            inline constexpr uintptr_t TypeInfo = 0x12B5EE40;  // LocalPlayerStatic::TypeInfo
+            inline constexpr uintptr_t Entity   = 0x180;       // LocalPlayerStatic::Entity (encrypted wrapper)
         }
 
         namespace Camera
         {
-            inline constexpr uintptr_t Pointer               = 0x12EAD498;  // MainCamera::TypeInfo
+            inline constexpr uintptr_t Pointer               = 0x12A5E3A0;  // MainCamera::TypeInfo
             inline constexpr uintptr_t StaticFields          = 0xB8;        // Il2CppClass::static_fields
-            inline constexpr uintptr_t Instance              = 0x68;        // MainCamera::mainCamera (static field)
+            inline constexpr uintptr_t Instance              = 0x60;        // MainCamera::mainCamera (static field)
             inline constexpr uintptr_t Parent                = 0x10;        // UnityEngine.Object::m_CachedPtr (managed -> native)
             inline constexpr uintptr_t ViewMatrix            = 0x70;        // NativeCamera::worldToCameraMatrix
             inline constexpr uintptr_t ProjMatrix            = 0xB0;        // NativeCamera::projectionMatrix
@@ -53,19 +51,19 @@ namespace Rust
 
         namespace BasePlayer
         {
-            inline constexpr uintptr_t DisplayName                = 0x2E8;  // BasePlayer::_displayName
+            inline constexpr uintptr_t DisplayName                = 0x7B0;  // BasePlayer::_displayName
             inline constexpr uintptr_t PlayerFlags                = 0x758;  // BasePlayer::playerFlags
-            inline constexpr uintptr_t PlayerModel                = 0x560;  // BasePlayer::playerModel
-            inline constexpr uintptr_t ModelState                 = 0x338;  // BasePlayer::modelState
+            inline constexpr uintptr_t PlayerModel                = 0x770;  // BasePlayer::playerModel
+            inline constexpr uintptr_t ModelState                 = 0x6F0;  // BasePlayer::modelState
             inline constexpr uintptr_t CurrentTeam                = 0x5A8;  // BasePlayer::currentTeam
-            inline constexpr uintptr_t Inventory                  = 0x680;  // BasePlayer::inventory
-            inline constexpr uintptr_t Eyes                       = 0x508;  // BasePlayer::eyes
-            inline constexpr uintptr_t Input                      = 0x4B8;  // BasePlayer::input
+            inline constexpr uintptr_t Inventory                  = 0x780;  // BasePlayer::inventory
+            inline constexpr uintptr_t Eyes                       = 0x598;  // BasePlayer::eyes
+            inline constexpr uintptr_t Input                      = 0x578;  // BasePlayer::input
             inline constexpr uintptr_t ActiveItem                 = 0x5D8;  // BasePlayer::clActiveItem (encrypted 64-bit item UID)
             inline constexpr uintptr_t clothingBlocksAiming       = 0x844;  // BasePlayer::clothingBlocksAiming
             inline constexpr uintptr_t clothingMoveSpeedReduction = 0x848;  // BasePlayer::clothingMoveSpeedReduction
             inline constexpr uintptr_t clothingWaterSpeedBonus    = 0x84C;  // BasePlayer::clothingWaterSpeedBonus
-            inline constexpr uintptr_t Movement                   = 0x7B0;  // BasePlayer::movement
+            inline constexpr uintptr_t Movement                   = 0x440;  // BasePlayer::movement
         }
 
         namespace BaseCombatEntity
@@ -89,7 +87,7 @@ namespace Rust
 
         namespace PlayerModel
         {
-            inline constexpr uintptr_t _multiMesh = 0x590;  // PlayerModel::_multiMesh
+            inline constexpr uintptr_t _multiMesh = 0x568;  // PlayerModel::_multiMesh
             inline constexpr uintptr_t Position   = 0x4F8;  // PlayerModel::position
             inline constexpr uintptr_t Velocity   = 0x51C;  // PlayerModel::newVelocity
         }
@@ -129,10 +127,10 @@ namespace Rust
 
         namespace Item
         {
-            inline constexpr uintptr_t Definition    = 0x88;  // Item::info
-            inline constexpr uintptr_t ItemID        = 0x58;  // Item::uid (64-bit item UID)
-            inline constexpr uintptr_t HeldEntity    = 0x28;  // Item::heldEntity (EntityRef: cached entity and network ID)
-            inline constexpr uintptr_t HeldNetworkID = 0x30;  // Item::heldEntity -> EntityRef::networkID (64-bit)
+            inline constexpr uintptr_t Definition    = 0x20;  // Item::info
+            inline constexpr uintptr_t ItemID        = 0xF0;  // Item::uid (64-bit item UID)
+            inline constexpr uintptr_t HeldEntity    = 0x90;  // Item::heldEntity (EntityRef: cached entity and network ID)
+            inline constexpr uintptr_t HeldNetworkID = 0x98;  // Item::heldEntity -> EntityRef::networkID (64-bit)
         }
 
         namespace DroppedItem
@@ -148,21 +146,21 @@ namespace Rust
 
         namespace ItemContainer
         {
-            inline constexpr uintptr_t ItemList = 0x30;  // ItemContainer::itemList
+            inline constexpr uintptr_t ItemList = 0x50;  // ItemContainer::itemList
         }
 
         namespace Inventory
         {
-            inline constexpr uintptr_t Belt     = 0x50;  // PlayerInventory::containerBelt
-            inline constexpr uintptr_t Clothing = 0x40;  // PlayerInventory::containerWear
+            inline constexpr uintptr_t Belt     = 0x60;  // PlayerInventory::containerBelt
+            inline constexpr uintptr_t Clothing = 0x30;  // PlayerInventory::containerWear
         }
 
         namespace PlayerEyes
         {
             inline constexpr uintptr_t Owner          = 0x10;  // EntityComponent<BasePlayer>::owner
-            inline constexpr uintptr_t ViewOffset     = 0x74;  // PlayerEyes::viewOffset
-            inline constexpr uintptr_t BodyRotation   = 0x60;  // PlayerEyes::bodyRotation
-            inline constexpr uintptr_t CameraRotation = 0x28;  // PlayerEyes::cameraRotation (render cache)
+            inline constexpr uintptr_t ViewOffset     = 0x54;  // PlayerEyes::viewOffset
+            inline constexpr uintptr_t BodyRotation   = 0x18;  // PlayerEyes::bodyRotation
+            inline constexpr uintptr_t CameraRotation = 0x64;  // PlayerEyes::cameraRotation (render cache)
         }
 
         namespace BaseProjectile
@@ -173,7 +171,7 @@ namespace Rust
             inline constexpr uintptr_t internalBurstFireRateScale = 0x450;  // BaseProjectile::internalBurstFireRateScale
             inline constexpr uintptr_t SuccessFraction            = 0x4C8;  // FlintStrikeWeapon::successFraction
             inline constexpr uintptr_t DidSparkThisFrame          = 0x4D8;  // FlintStrikeWeapon::didSparkThisFrame
-            inline constexpr uintptr_t viewModel                  = 0x2E0;  // HeldEntity::viewModel
+            inline constexpr uintptr_t viewModel                  = 0x208;  // HeldEntity::viewModel
             inline constexpr uintptr_t is_reloading               = 0x48C;  // BaseProjectile::isReloading
             inline constexpr uintptr_t reloadDuration             = 0x3E0;  // BaseProjectile::reloadTime
             inline constexpr uintptr_t sightAimConeScale          = 0x420;  // BaseProjectile::aimCone
@@ -185,11 +183,11 @@ namespace Rust
 
                 namespace baseViewModel
                 {
-                    inline constexpr uintptr_t Animator       = 0xF8;   // BaseViewModel::animator
-                    inline constexpr uintptr_t ViewmodelBob   = 0x110;  // BaseViewModel::bob
-                    inline constexpr uintptr_t viewmodelSway  = 0x90;   // BaseViewModel::sway
-                    inline constexpr uintptr_t viewmodelLower = 0xD8;   // BaseViewModel::lower
-                    inline constexpr uintptr_t ironSights     = 0xA8;   // BaseViewModel::ironsights
+                    inline constexpr uintptr_t Animator       = 0xE0;   // BaseViewModel::animator
+                    inline constexpr uintptr_t ViewmodelBob   = 0xA8;   // BaseViewModel::bob
+                    inline constexpr uintptr_t viewmodelSway  = 0x138;  // BaseViewModel::sway
+                    inline constexpr uintptr_t viewmodelLower = 0xC8;   // BaseViewModel::lower
+                    inline constexpr uintptr_t ironSights     = 0xF8;   // BaseViewModel::ironsights
 
                     namespace ViewmodelLower
                     {
