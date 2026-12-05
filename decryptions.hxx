@@ -4,16 +4,34 @@
 #include <string>
 #include "offsets.hxx"
 
-// yay works
-// heil hitler nigga
-
 namespace Rust
-{
 
     template<typename T> inline bool ReadChecked(uintptr_t address, T& value) {
         value = {};
         return address >= 0x10000 && address <= 0x7FFFFFFFFFFFULL - sizeof(T)
             && Rust::Memory->ReadBytes(address, sizeof(T), reinterpret_cast<unsigned char*>(&value));
+    }
+
+    template<typename T> inline bool ReadAt(uintptr_t base, uintptr_t offset, T& value) {
+        value = {};
+        return base >= 0x10000 && offset <= 0x7FFFFFFFFFFFULL
+            && base <= 0x7FFFFFFFFFFFULL - offset && ReadChecked(base + offset, value);
+    }
+
+    inline std::wstring ReadManagedString(uintptr_t object) {
+        static_assert(sizeof(wchar_t) == 2, "Rust strings require UTF-16 wchar_t");
+        int32_t length = 0, after = 0;
+        if (!ReadAt(object, Offsets::ManagedString::Length, length) || length <= 0 || length > 512)
+            return {};
+        if (object > 0x7FFFFFFFFFFFULL - Offsets::ManagedString::Chars) return {};
+        const auto chars = object + Offsets::ManagedString::Chars;
+        const auto bytes = size_t(length) * sizeof(wchar_t);
+        if (chars > 0x7FFFFFFFFFFFULL - bytes) return {};
+        std::wstring result(size_t(length), L'\0');
+        if (!Rust::Memory->ReadBytes(chars, bytes, reinterpret_cast<unsigned char*>(result.data()))
+            || !ReadAt(object, Offsets::ManagedString::Length, after) || after != length
+            || result.find(L'\0') != std::wstring::npos) return {};
+        return result;
     }
 
     inline uintptr_t Il2CppGetHandle(uint64_t handle) {
@@ -45,29 +63,44 @@ namespace Rust
 
             inline constexpr uint64_t ActiveItem(uint64_t encrypted) {
                 return Words(encrypted, [](uint32_t value) {
-                    return (std::rotl((std::rotl(value, 4) + 0xE2806CA2u), 3) ^ 0x2ABB27Bu);
+                    return std::rotl((((value - 0x21D0C100u) ^ 0x48F491A7u) + 0xA1D9A9B5u), 14);
                 });
             }
 
+            // Expects the wrapper pointer stored at player + Offsets::BasePlayer::Eyes.
             inline uintptr_t Eyes(uintptr_t field)
             {
                 uint8_t valid = 0;
                 uint64_t raw = 0, after = 0;
-                if (!field || !ReadChecked(field + 0x14, valid) || !valid
+                if (!field || !ReadChecked(field + 0x10, valid) || !valid
                     || !ReadChecked(field + 0x18, raw) || !raw) return 0;
-                const auto decoded = Words(raw, [](uint32_t value) { return ((std::rotl(value, 2) - 0x5073F61Fu) ^ 0x74C737EEu); });
+                const auto decoded = Words(raw, [](uint32_t value) { return (std::rotl((value ^ 0x3FA8318Au), 5) + 0x65BF90C4u); });
                 const auto object = Il2CppGetHandle(decoded);
                 return ReadChecked(field + 0x18, after) && after == raw
-                    && ReadChecked(field + 0x14, valid) && valid ? object : 0;
+                    && ReadChecked(field + 0x10, valid) && valid ? object : 0;
             }
 
             inline constexpr uint64_t Inventory(uint64_t encrypted) {
                 return Words(encrypted, [](uint32_t value) {
-                    return (std::rotl((value + 0x5EBE3C6Fu), 29) + 0x1611A53Eu);
+                    return std::rotl(((value ^ 0xF1969332u) + 0xF198F8B5u), 9);
                 });
             }
-        }
 
+            // GameAssembly base -> LocalPlayer static wrapper -> BasePlayer.
+            inline uintptr_t LocalPlayer(uintptr_t gameAssemblyBase) {
+                uintptr_t klass = 0, statics = 0, wrapper = 0;
+                uint8_t valid = 0;
+                uint64_t raw = 0, after = 0;
+                if (!ReadAt(gameAssemblyBase, Offsets::LocalPlayerStatic::TypeInfo, klass)
+                    || !ReadAt(klass, Offsets::BaseNetworkable::StaticFields, statics)
+                    || !ReadAt(statics, Offsets::LocalPlayerStatic::Entity, wrapper)
+                    || !ReadAt(wrapper, 0x10, valid) || !valid
+                    || !ReadAt(wrapper, 0x18, raw) || !raw) return 0;
+                const auto decoded = Words(raw, [](uint32_t value) { return ((((value + 0xEC37B69u) ^ 0xFF32AFF4u) - 0x453C3867u) ^ 0x47D32FFBu); });
+                const auto object = Il2CppGetHandle(decoded);
+                return ReadAt(wrapper, 0x18, after) && after == raw && object ? object : 0;
+            }
+       
         namespace BaseNetworkable
         {
             inline uintptr_t Resolve(uint64_t decoded) {
@@ -80,17 +113,39 @@ namespace Rust
             inline uintptr_t First(uint64_t encrypted)
             {
                 if (!encrypted) return 0;
-                return Resolve(Words(encrypted, [](uint32_t value) { return (std::rotl((std::rotl(value, 1) + 0xEE6F29A0u), 29) + 0x1E980464u); }));
+                return Resolve(Words(encrypted, [](uint32_t value) { return ((((value + 0xEC37B69u) ^ 0xFF32AFF4u) - 0x453C3867u) ^ 0x47D32FFBu); }));
             }
 
             inline uintptr_t Second(uint64_t encrypted)
             {
                 if (!encrypted) return 0;
-                return Resolve(Words(encrypted, [](uint32_t value) { return (((std::rotl(value, 19) - 0x4848B8BBu) ^ 0xD0299242u) + 0x14BF2089u); }));
+                return Resolve(Words(encrypted, [](uint32_t value) { return std::rotl((std::rotl(value, 24) + 0xFA41654Au), 11); }));
             }
 
             inline constexpr uint32_t PrefabId(uint32_t value) {
-                return (std::rotl((std::rotl(value, 12) + 0xFEB9593Fu), 6) + 0x302C34E2u);
+                return std::rotl((std::rotl(value, 13) + 0x98708654u), 13);
             }
-        } 
-    }  
+
+            inline uintptr_t FirstFromWrapper(uintptr_t wrapper) {
+                uint8_t valid = 0;
+                uint64_t raw = 0, after = 0;
+                if (!ReadAt(wrapper, 0x10, valid) || !valid
+                    || !ReadAt(wrapper, 0x18, raw) || !raw) return 0;
+                const auto object = First(raw);
+                return ReadAt(wrapper, 0x18, after) && after == raw
+                    && ReadAt(wrapper, 0x10, valid) && valid ? object : 0;
+            }
+
+            inline uintptr_t SecondFromWrapper(uintptr_t wrapper) {
+                uint8_t valid = 0;
+                uint64_t raw = 0, after = 0;
+                if (!ReadAt(wrapper, 0x10, valid) || !valid
+                    || !ReadAt(wrapper, 0x18, raw) || !raw) return 0;
+                const auto object = Second(raw);
+                return ReadAt(wrapper, 0x18, after) && after == raw
+                    && ReadAt(wrapper, 0x10, valid) && valid ? object : 0;
+            }
+        }
+
+            }
+        }
